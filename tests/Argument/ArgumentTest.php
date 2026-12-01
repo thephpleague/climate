@@ -378,4 +378,24 @@ class ArgumentTest extends TestBase
         $this->assertFalse($this->cli->arguments->defined('nonexistent', $argv));
         $this->assertSame($this->cli->arguments->trailing(), '-the trailing --arguments=here');
     }
+
+    /** @test */
+    public function it_does_not_take_a_single_dash_for_an_argument_without_a_short_prefix()
+    {
+        $this->cli->arguments->add([
+            'input' => [
+                'prefix' => 'i',
+                'longPrefix' => 'input',
+            ],
+            'dry-run' => [
+                'longPrefix' => 'dry-run',
+                'noValue' => true,
+            ],
+        ]);
+
+        $this->cli->arguments->parse(['test-script', '--input', '-']);
+
+        $this->assertSame('-', $this->cli->arguments->get('input'));
+        $this->assertFalse($this->cli->arguments->get('dry-run'));
+    }
 }

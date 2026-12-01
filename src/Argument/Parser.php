@@ -301,7 +301,14 @@ class Parser
     protected function findPrefixedArgument($name)
     {
         foreach ($this->filter->withPrefix() as $argument) {
-            if (in_array($name, ["-{$argument->prefix()}", "--{$argument->longPrefix()}"])) {
+            $prefix = $argument->prefix();
+            $longPrefix = $argument->longPrefix();
+
+            if ($prefix !== null && trim((string) $prefix) !== '' && $name === "-{$prefix}") {
+                return $argument;
+            }
+
+            if ($longPrefix !== null && trim((string) $longPrefix) !== '' && $name === "--{$longPrefix}") {
                 return $argument;
             }
         }
