@@ -49,4 +49,15 @@ class BorderTest extends TestBase
         $this->shouldHavePersisted();
         $this->cli->border('-*-', 50);
     }
+
+    /**
+     * @test
+     * @doesNotPerformAssertions
+     */
+    public function it_can_output_a_border_with_a_multibyte_character_without_corrupting_it()
+    {
+        $this->shouldWrite("\e[m" . str_repeat('═', 10) . "\e[0m");
+        $this->shouldHavePersisted();
+        $this->cli->border('═', 10);
+    }
 }
